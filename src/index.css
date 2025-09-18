@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Tech Company Design System - HSL Colors Only */
+
+@layer base {
+  :root {
+    /* Core Colors - Light Theme */
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    /* Professional Navy to Slate Primary */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
+
+    /* Secondary - Warm Neutral */
+    --secondary: 210 6% 97%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 6% 97%;
+    --muted-foreground: 215 25% 27%;
+
+    --accent: 196 76% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(214 84% 56%) 0%, hsl(196 76% 56%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(210 6% 97%) 0%, hsl(215 25% 27% / 0.1) 100%);
+    --shadow-glow: 0 0 40px hsl(214 84% 56% / 0.15);
+    --shadow-card: 0 4px 24px hsl(224 71% 4% / 0.06);
+    --shadow-elevated: 0 8px 32px hsl(224 71% 4% / 0.12);
+    
+    /* Glass Effect */
+    --glass-bg: hsl(0 0% 100% / 0.8);
+    --glass-border: hsl(220 13% 91% / 0.8);
+    
+    /* Animation Timings */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Theme Colors */
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+
+    /* Primary - Professional Blue for dark mode */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 6% 93%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 217 10% 65%;
+
+    --accent: 196 76% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 217 91% 60%;
+
+    /* Dark Mode Custom Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(214 84% 56%) 0%, hsl(196 76% 56%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(215 25% 18%) 0%, hsl(217 10% 65% / 0.1) 100%);
+    --shadow-glow: 0 0 40px hsl(214 84% 56% / 0.25);
+    --shadow-card: 0 4px 24px hsl(224 71% 4% / 0.4);
+    --shadow-elevated: 0 8px 32px hsl(224 71% 4% / 0.6);
+    
+    /* Dark Glass Effect */
+    --glass-bg: hsl(224 71% 4% / 0.8);
+    --glass-border: hsl(215 28% 17% / 0.8);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* CTA Button Variants */
+  .btn-cta {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold px-8 py-4 rounded-xl hover:shadow-[var(--shadow-glow)] transition-[var(--transition-smooth)] hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary/50 backdrop-blur-sm border border-border text-secondary-foreground font-medium px-6 py-3 rounded-lg hover:bg-secondary/80 transition-[var(--transition-base)];
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    @apply bg-[var(--glass-bg)] backdrop-blur-lg border border-[var(--glass-border)] rounded-2xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-[var(--transition-smooth)];
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Hero Section */
+  .hero-bg {
+    @apply bg-gradient-to-br from-background via-primary/5 to-accent/5;
+  }
+
+  /* Smooth Scroll Navigation */
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-colors duration-200 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-primary to-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
