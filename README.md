@@ -205,5 +205,5 @@ Para projetos, colaborações ou oportunidades:
 <div align="center">
   <p><strong>⭐ Se este projeto foi útil para você, considere dar uma estrela!</strong></p>
   
-  <p><em>Desenvolvido com ❤️ por Isaque Santos</em></p>
+  <p><em>Desenvolvido com ☕ por Isaque Santos</em></p>
 </div>
